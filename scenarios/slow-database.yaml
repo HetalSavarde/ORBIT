@@ -1,0 +1,22 @@
+id: slow-database
+title: Slow Database
+source: "TODO: cite a documented failure pattern (connection pool exhaustion)"
+setup:
+  toggles: {timeout_s: null, retry_limit: 0, circuit_breaker: false}
+  load_rps: 20
+prediction:
+  question: "The database becomes 2s slower. What happens to the API?"
+  options:
+    - "Nothing, only database calls are slow"
+    - "API latency rises and errors appear as the pool fills"
+    - "The API crashes immediately"
+  answer: 1
+fault:
+  type: latency
+  target: postgres
+  params: {latency_ms: 2000}
+  duration_s: 30
+lesson: "When database latency increases, API requests can remain waiting for database connections. As the connection pool fills, requests queue up, increasing API latency and eventually causing errors. A timeout limits how long requests wait for the slow database."
+fix:
+  toggles: {timeout_s: 1.0, pool_limit: 10}
+  explanation: "A timeout stops requests waiting forever on the slow database."
