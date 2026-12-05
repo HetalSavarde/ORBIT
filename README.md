@@ -134,10 +134,12 @@ BYO targets will not be hosted. Running arbitrary Compose projects on shared inf
 
 ## Contributing
 
+Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
 Contributions are welcome in scenarios, UI, tests, documentation, and example stacks. Please keep changes aligned with the architecture contracts and safety requirements. Changes to `orbit.yaml`, scenario YAML, WebSocket messages, or REST endpoints require lead approval and an entry in the decision log.
 
-Contribution guidelines, code of conduct, and the project licence will be added as the repository moves toward implementation.
+See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for team expectations and [LICENSE](LICENSE) for the project licence.
 
 ## License
 
-The specification calls for a permissive open-source licence (MIT or Apache-2.0). The final licence selection and licence file are pending.
+MIT. See [LICENSE](LICENSE).
