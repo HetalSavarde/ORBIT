@@ -1,0 +1,50 @@
+# Spike C - Host-side Docker Control
+
+## Objective
+
+Validate that host-side Python can explicitly control one disposable Docker container:
+pause/unpause it, temporarily modify CPU limits, read Docker stats, and restore the
+original CPU and runtime state.
+
+## Environment
+
+- Operating system: Not yet tested
+- Docker version: Not yet tested
+- Python version: Not yet tested
+- Docker SDK version: Not yet tested
+- Relevant configuration: No container was designated
+
+## Test Cases
+
+| Test | Expected result | Actual result | Status |
+|---|---|---|---|
+| Pause container | Container becomes paused | Not yet tested | NOT TESTED |
+| Unpause container | Container returns to running | Not yet tested | NOT TESTED |
+| Apply CPU limit | Temporary limit is applied | Not yet tested | NOT TESTED |
+| Read CPU stats | CPU information is readable | Not yet tested | NOT TESTED |
+| Restore CPU config | Original settings are restored exactly | Not yet tested | NOT TESTED |
+| Recovery verification | Target remains running and healthy | Not yet tested | NOT TESTED |
+
+## Observations
+
+No Docker integration execution has been performed.
+
+## Limitations
+
+- Docker Desktop containers run inside the Linux VM on Windows and macOS.
+- A container must be explicitly named or identified.
+- Remote Docker hosts are refused.
+- A Docker health check or an explicitly supplied HTTP health URL is required for
+  application-health verification.
+
+## Safety Notes
+
+- The script refuses remote Docker endpoints.
+- Only `--container` is addressed; it never selects the first running container.
+- CPU and pause state are captured and cleanup is attempted in `finally`.
+- Cleanup can be invoked repeatedly, and restoration is bounded by CLI timeouts.
+- The script cannot guarantee cleanup after Docker daemon or host failure.
+
+## Conclusion
+
+NOT TESTED. Acceptance is pending an explicitly designated disposable container.

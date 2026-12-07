@@ -1,0 +1,43 @@
+name: orbit-netem-spike
+
+services:
+  target:
+    build:
+      context: ./target
+    container_name: orbit-netem-target
+    networks:
+      - orbit_netem
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=1).read()"]
+      interval: 1s
+      timeout: 2s
+      retries: 10
+      start_period: 1s
+    restart: "no"
+    labels:
+      orbit.managed: "true"
+      orbit.spike: "netem"
+
+  sidecar:
+    build:
+      context: ./sidecar
+    container_name: orbit-netem-sidecar
+    network_mode: "service:target"
+    depends_on:
+      target:
+        condition: service_healthy
+    cap_add:
+      - NET_ADMIN
+    environment:
+      LATENCY_MS: "100"
+      SAMPLE_COUNT: "5"
+    restart: "no"
+    labels:
+      orbit.managed: "true"
+      orbit.spike: "netem"
+
+networks:
+  orbit_netem:
+    name: orbit-netem-spike-network
