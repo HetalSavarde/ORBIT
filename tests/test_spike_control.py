@@ -1,4 +1,5 @@
 import importlib.util
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -10,6 +11,7 @@ SCRIPT = (
 SPEC = importlib.util.spec_from_file_location("orbit_spike_control", SCRIPT)
 spike = importlib.util.module_from_spec(SPEC)
 assert SPEC and SPEC.loader
+sys.modules[SPEC.name] = spike
 SPEC.loader.exec_module(spike)
 
 
