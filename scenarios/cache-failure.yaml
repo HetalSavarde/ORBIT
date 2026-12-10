@@ -1,0 +1,22 @@
+
+id: cache-failure
+title: Cache Failure
+source: "ORBIT README: Redis becomes unavailable and traffic falls back to the database."
+setup:
+  toggles: {timeout_s: null, retry_limit: 0, circuit_breaker: false}
+  load_rps: 20
+prediction:
+  question: "Redis becomes unavailable. What happens to the API?"
+  options:
+    - "The API stops working immediately"
+    - "Requests fall back to the database, increasing database load"
+    - "The database automatically shuts down"
+  answer: 1
+fault:
+  type: crash
+  target: redis
+  duration_s: 30
+lesson: "When Redis becomes unavailable, the API may fall back to PostgreSQL. This can increase database load and cause a cache stampede when many requests try to fetch the same missing data. Cache fail-open behaviour and stampede protection help maintain service reliability."
+fix:
+  toggles: {timeout_s: 1.0, retry_limit: 0, circuit_breaker: true}
+  explanation: "Use Redis fail-open behaviour so requests can continue when the cache is unavailable, and use a stampede lock to prevent many requests from simultaneously fetching the same data."
