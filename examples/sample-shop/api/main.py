@@ -25,9 +25,11 @@ def health():
 @app.get("/orders")
 def list_orders():
     with engine.connect() as conn:
-        rows = conn.execute(
-            text("SELECT id, item, qty FROM orders ORDER BY id DESC LIMIT 20")
-        ).mappings().all()
+        rows = (
+            conn.execute(text("SELECT id, item, qty FROM orders ORDER BY id DESC LIMIT 20"))
+            .mappings()
+            .all()
+        )
     return {"orders": [dict(r) for r in rows]}
 
 

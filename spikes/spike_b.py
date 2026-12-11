@@ -1,4 +1,5 @@
 """Spike B: a Toxiproxy latency toxic slows the API's DB calls and recovers when removed."""
+
 import json
 import statistics
 import sys
@@ -43,10 +44,17 @@ def main():
     median_ms(5)  # warm up the connection pool
     baseline = median_ms()
 
-    toxiproxy("POST", TOXIC, {
-        "name": "spike_latency", "type": "latency", "stream": "downstream",
-        "toxicity": 1.0, "attributes": {"latency": LATENCY_MS, "jitter": 0},
-    })
+    toxiproxy(
+        "POST",
+        TOXIC,
+        {
+            "name": "spike_latency",
+            "type": "latency",
+            "stream": "downstream",
+            "toxicity": 1.0,
+            "attributes": {"latency": LATENCY_MS, "jitter": 0},
+        },
+    )
     try:
         slowed = median_ms()
     finally:  # always remove the fault, even if something above failed
