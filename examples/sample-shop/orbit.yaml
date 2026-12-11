@@ -1,0 +1,11 @@
+name: sample-shop
+compose_file: docker-compose.yml
+entrypoint: http://localhost:8000
+services:
+  api: {role: web, health: http://localhost:8000/health}
+  postgres: {role: db, port: 5432}
+  redis: {role: cache, port: 6379}
+edges:
+  - {from: api, to: postgres}
+  - {from: api, to: redis}
+load: {method: GET, paths: [/orders, /products], rps: 20}

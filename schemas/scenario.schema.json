@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scenario file (DRAFT v0)",
+  "type": "object",
+  "required": ["id", "title", "source", "setup", "prediction", "fault", "lesson", "fix"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "title": {"type": "string"},
+    "source": {"type": "string"},
+    "setup": {
+      "type": "object",
+      "required": ["toggles", "load_rps"],
+      "properties": {"toggles": {"type": "object"}, "load_rps": {"type": "number"}},
+      "additionalProperties": false
+    },
+    "prediction": {
+      "type": "object",
+      "required": ["question", "options", "answer"],
+      "properties": {
+        "question": {"type": "string"},
+        "options": {"type": "array", "items": {"type": "string"}, "minItems": 2},
+        "answer": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "fault": {
+      "type": "object",
+      "required": ["type", "target", "duration_s"],
+      "properties": {
+        "type": {"enum": ["crash", "latency", "drop", "spike", "cpu_limit", "mem_limit"]},
+        "target": {"type": "string"},
+        "params": {"type": "object"},
+        "duration_s": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "lesson": {"type": "string"},
+    "fix": {
+      "type": "object",
+      "required": ["toggles"],
+      "properties": {"toggles": {"type": "object"}, "explanation": {"type": "string"}},
+      "additionalProperties": false
+    }
+  }
+}

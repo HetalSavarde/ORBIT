@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WebSocket metric message (DRAFT v0; one per service per second, SRS 6.3)",
+  "type": "object",
+  "required": ["t", "service", "p50_ms", "p95_ms", "error_rate", "cpu", "mem_mb", "up"],
+  "additionalProperties": false,
+  "properties": {
+    "t": {"type": "integer"},
+    "service": {"type": "string"},
+    "p50_ms": {"type": ["number", "null"]},
+    "p95_ms": {"type": ["number", "null"]},
+    "error_rate": {"type": "number", "minimum": 0, "maximum": 1},
+    "cpu": {"type": "number"},
+    "mem_mb": {"type": "number"},
+    "up": {"type": "boolean"}
+  }
+}

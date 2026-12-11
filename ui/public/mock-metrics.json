@@ -1,0 +1,1802 @@
+[
+ {
+  "t": 0,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 0,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 0,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 1,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 1,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 1,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 2,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 2,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 2,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 3,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 3,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 3,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 4,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 4,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 4,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 5,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 5,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 5,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 6,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 6,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 6,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 7,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 7,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 7,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 8,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 8,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 8,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 9,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 9,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 9,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 10,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 10,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 10,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 11,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 11,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 11,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 12,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 12,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 12,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 13,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 13,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 13,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 14,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 14,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 14,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 15,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 15,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 15,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 16,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 16,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 16,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 17,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 17,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 17,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 18,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 18,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 18,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 19,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 19,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 19,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 20,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 20,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 20,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 21,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 21,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 21,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 22,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 22,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 22,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 23,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 23,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 23,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 24,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 24,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 24,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 25,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 25,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 25,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 26,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 26,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 26,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 27,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 27,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 27,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 28,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 28,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 28,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 29,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 29,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 29,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 30,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 30,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 30,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 31,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 31,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 31,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 32,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 32,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 32,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 33,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 33,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 33,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 34,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 34,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 34,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 35,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 35,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 35,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 36,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 36,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 36,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 37,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 37,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 37,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 38,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 38,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 38,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 39,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 39,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 39,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 40,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 40,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 40,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 41,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 41,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 41,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 42,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 42,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 42,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 43,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 43,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 43,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 44,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 44,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 44,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 45,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 45,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 45,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 46,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 46,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 46,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 47,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 47,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 47,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 48,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 48,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 48,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 49,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 2005,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 49,
+  "service": "api",
+  "p50_ms": 900,
+  "p95_ms": 2400,
+  "error_rate": 0.18,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 49,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 50,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 50,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 50,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 51,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 51,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 51,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 52,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 52,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 52,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 53,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 53,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 53,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 54,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 54,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 54,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 55,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 55,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 55,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 56,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 56,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 56,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 57,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 57,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 57,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 58,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 58,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 58,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ },
+ {
+  "t": 59,
+  "service": "postgres",
+  "p50_ms": 5,
+  "p95_ms": 9,
+  "error_rate": 0.0,
+  "cpu": 12.0,
+  "mem_mb": 180,
+  "up": true
+ },
+ {
+  "t": 59,
+  "service": "api",
+  "p50_ms": 38,
+  "p95_ms": 60,
+  "error_rate": 0.0,
+  "cpu": 30.0,
+  "mem_mb": 210,
+  "up": true
+ },
+ {
+  "t": 59,
+  "service": "redis",
+  "p50_ms": 1,
+  "p95_ms": 2,
+  "error_rate": 0.0,
+  "cpu": 3.0,
+  "mem_mb": 20,
+  "up": true
+ }
+]

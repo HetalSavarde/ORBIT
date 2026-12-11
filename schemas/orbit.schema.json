@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "orbit.yaml (DRAFT v0)",
+  "type": "object",
+  "required": ["name", "compose_file", "entrypoint", "services", "edges", "load"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {"type": "string"},
+    "compose_file": {"type": "string"},
+    "entrypoint": {"type": "string", "format": "uri"},
+    "services": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["role"],
+        "properties": {
+          "role": {"enum": ["web", "db", "cache", "other"]},
+          "health": {"type": "string"},
+          "port": {"type": "integer"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {"from": {"type": "string"}, "to": {"type": "string"}},
+        "additionalProperties": false
+      }
+    },
+    "load": {
+      "type": "object",
+      "required": ["method", "paths", "rps"],
+      "properties": {
+        "method": {"enum": ["GET", "POST"]},
+        "paths": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "rps": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "additionalProperties": false
+    }
+  }
+}
