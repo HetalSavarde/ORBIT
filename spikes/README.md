@@ -1,61 +1,35 @@
 # Validation spikes (SRS section 12)
-Run on Windows, macOS and Linux before feature work. Each spike is a tiny script plus a RESULTS.md table.
 
-| Spike | Pass condition |
-|---|---|
-| A. Stack boots | `docker compose up`; an order request returns 200 |
-| B. Toxiproxy | Latency toxic slows API DB calls, returns to normal when removed |
-| C. Host-side Docker control | Host Python pauses/unpauses API, updates CPU limit, streams stats |
-| D. netem sidecar | Sidecar sharing target network namespace adds latency, then removes it |
+Run on Windows, macOS and Linux before feature work. Each spike is a tiny script or a short manual check, plus a row in `RESULTS.md` for every OS it is run on.
 
-## Spike C: host-side Docker control
+| Spike | Pass condition | How to run | Status |
+|---|---|---|---|
+| A. Stack boots | `docker compose up`; an order request returns 200 | See below | Done on Windows |
+| B. Toxiproxy | Latency toxic slows API DB calls, returns to normal when removed | `python spikes/spike_b.py` | Done on Windows |
+| C. Host-side Docker control | Host Python pauses/unpauses API, updates CPU limit, streams stats | Not started | Open |
+| D. netem sidecar | Sidecar sharing target network namespace adds latency, then removes it | Not started | Open |
 
-Prerequisites:
-
-- Docker with a disposable Linux container already running.
-- Python 3.11+ with `docker` and `httpx`.
-- A local Docker endpoint. Remote TCP/SSH hosts are refused.
-
-Install and run from the repository root:
-
-```powershell
-python -m pip install -e .
-python -m pip install -r spikes/docker-control/requirements.txt
-python spikes/docker-control/test_container_control.py --container <explicit-container-name>
+## Spike A: stack boots
+```bash
+cd examples/sample-shop
+docker compose up --build -d
+docker compose ps                              # 4 services running, postgres healthy
+curl -i http://localhost:8000/orders           # 200
+curl -i -X POST http://localhost:8000/orders   # 200
+curl http://localhost:8000/products            # "source":"db", then "cache" on the second call
+docker compose logs toxiproxy                  # shows "Accepted client" from the API
+docker compose down                            # add -v only for this throwaway dev stack
 ```
+On Windows PowerShell use `curl.exe` instead of `curl`, or run the commands in WSL.
 
-Optional HTTP health verification:
-
-```powershell
-python spikes/docker-control/test_container_control.py --container <name> --health-url http://127.0.0.1:<port>/health
+## Spike B: Toxiproxy latency
+Run from the repo root with the stack up:
+```bash
+python spikes/spike_b.py
 ```
+The script adds a 500 ms latency toxic, checks the extra latency is about 500 ms, removes the toxic and checks latency returns to baseline. It exits 0 on pass.
 
-The script pauses and unpauses the designated container, applies a temporary
-100,000,000 NanoCPU limit, reads Docker stats, restores the captured CPU fields,
-and verifies final running/unpaused state. Override the limit with
-`--cpu-limit-nanos`, and bound observation with `--duration` (maximum 300 seconds).
-
-Ordinary pytest runs do not contact Docker. Real Docker integration is manual and
-requires an explicit disposable container.
-
-## Spike D: netem sidecar
-
-Prerequisites:
-
-- Docker Compose.
-- Linux containers, or Docker Desktop with WSL2 on Windows.
-
-Run from the repository root:
-
-```powershell
-docker compose -f spikes/netem-sidecar/docker-compose.yml up --abort-on-container-exit --exit-code-from sidecar
-docker compose -f spikes/netem-sidecar/docker-compose.yml down
-```
-
-The sidecar adds and explicitly removes 100 ms netem delay. It requests only
-`NET_ADMIN` capability and uses an isolated Compose network.
-
-Results remain `NOT TESTED` until a real Docker run supplies evidence:
-
-- [Spike C results](docker-control/RESULTS.md)
-- [Spike D results](netem-sidecar/RESULTS.md)
+## Notes
+- Toxiproxy rejects browser-like User-Agents ("User agent not allowed"). PowerShell's `Invoke-RestMethod` triggers this; add `-UserAgent "orbit"`, or use `curl.exe`, Python or WSL.
+- The sample API uses `AUTOCOMMIT` so each query is one round trip. Without it, a latency toxic adds a multiple of its value to each request.
+- Add a row to `RESULTS.md` every time a spike is run on a new OS or machine.
