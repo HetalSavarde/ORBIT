@@ -70,3 +70,8 @@ Docker access is equivalent to highly privileged host access. Therefore:
 ## 8. Validation before release
 
 The specification identifies cross-platform validation as a risk. Validate Docker control, network-fault behaviour, cleanup, and recovery on Windows, macOS, and Linux. At least two external Compose stacks must pass the BYO acceptance test and recover fully.
+
+The reusable service boundary, its supported operations, and current validation
+limits are documented in [Fault-control services](fault-control.md). Its
+in-process recovery is not a substitute for the runner persisting snapshots
+before injection and restoring them during startup recovery.

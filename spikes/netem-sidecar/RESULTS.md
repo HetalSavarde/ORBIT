@@ -7,8 +7,8 @@ can apply, observe, and explicitly remove temporary network latency.
 
 ## Environment
 
-- Operating system: Not yet tested
-- Docker version: Not yet tested
+- Operating system: Windows (current workspace)
+- Docker version: Not available; the Docker Desktop Linux-engine named pipe was unavailable
 - Python version: Not applicable to host control
 - Docker SDK version: Not applicable
 - Relevant configuration: `orbit-netem-spike-network`, 100 ms netem delay
@@ -17,13 +17,17 @@ can apply, observe, and explicitly remove temporary network latency.
 
 | Test | Expected result | Actual result | Status |
 |---|---|---|---|
-| Apply network latency | Latency increases | Not yet tested | NOT TESTED |
-| Remove network latency | Normal network behavior returns | Not yet tested | NOT TESTED |
-| Recovery verification | Target remains running and healthy | Not yet tested | NOT TESTED |
+| Apply network latency | Latency increases | Not run; local Docker daemon unavailable | NOT TESTED |
+| Remove network latency | Normal network behavior returns | Not run; local Docker daemon unavailable | NOT TESTED |
+| Recovery verification | Target remains running and healthy | Not run; local Docker daemon unavailable | NOT TESTED |
 
 ## Observations
 
-No Docker integration execution has been performed.
+`docker compose -f spikes\netem-sidecar\docker-compose.yml config` passed.
+`bash -n spikes\netem-sidecar\sidecar\entrypoint.sh` could not run because WSL
+could not start `/bin/bash`. No Docker integration execution has been performed.
+The sidecar source and Compose configuration were inspected, but their network-
+namespace and `tc` behaviour remain unvalidated.
 
 ## Limitations
 
@@ -42,4 +46,4 @@ No Docker integration execution has been performed.
 
 ## Conclusion
 
-NOT TESTED. Acceptance is pending Docker Desktop/Linux execution.
+NOT TESTED. Acceptance is pending a working Docker Desktop/Linux engine.

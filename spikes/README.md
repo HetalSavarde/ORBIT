@@ -6,8 +6,8 @@ Run on Windows, macOS and Linux before feature work. Each spike is a tiny script
 |---|---|---|---|
 | A. Stack boots | `docker compose up`; an order request returns 200 | See below | Done on Windows |
 | B. Toxiproxy | Latency toxic slows API DB calls, returns to normal when removed | `python spikes/spike_b.py` | Done on Windows |
-| C. Host-side Docker control | Host Python pauses/unpauses API, updates CPU limit, streams stats | Not started | Open |
-| D. netem sidecar | Sidecar sharing target network namespace adds latency, then removes it | Not started | Open |
+| C. Host-side Docker control | Host Python pauses/unpauses API, updates CPU limit, streams stats | Package service implemented; disposable-container validation blocked because local Docker daemon is unavailable | Open |
+| D. netem sidecar | Sidecar sharing target network namespace adds latency, then removes it | Compose config passes; runtime untested because local Docker daemon is unavailable | Open |
 
 ## Spike A: stack boots
 ```bash

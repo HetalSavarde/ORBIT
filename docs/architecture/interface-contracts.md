@@ -64,7 +64,17 @@ The sample API exposes:
 
 The runtime toggles include timeout, retry limit, retry backoff with jitter, circuit breaker, Redis fail-open fallback, and load shedding (maximum in-flight requests).
 
-## 7. Change control
+## 7. Fault-control boundary
+
+The reusable Docker-control service consumes an explicit map from validated
+ORBIT service names to exact Docker container names or full IDs. Snapshot data
+is serializable, but the runner must persist it before applying a fault. A
+fault controller receives the experiment run ID and owns one bounded fault
+lease at a time. This package does not define the runner's event schema or
+storage format; coordinate those fields with the runner and persistence owners
+before wiring the service into an experiment lifecycle.
+
+## 8. Change control
 
 A change to `orbit.yaml`, scenario YAML, WebSocket messages, or REST endpoints requires:
 

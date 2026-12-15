@@ -56,6 +56,9 @@ The built-in target is four containers:
 - **PostgreSQL:** sample system's relational database.
 - **Redis:** cache only; it is deliberately not used as a message broker.
 - **Toxiproxy:** provides network fault injection for the sample system.
+- **Fault-control services:** reusable local Docker and Toxiproxy controls are
+  implemented in `src/orbit/`; runner integration and durable recovery remain
+  future work. See [Fault-control services](fault-control.md).
 
 The sample API uses synchronous endpoints, a capped thread pool, and a fixed connection pool. This makes worker and connection-pool exhaustion visible during the experiments.
 
