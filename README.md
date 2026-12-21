@@ -4,7 +4,10 @@
 
 ORBIT lets developers and students observe how real failures spread through a multi-service system. It runs a target system in Docker, injects bounded and reversible faults, visualizes the cascade, and lets users apply a resilience fix and rerun the same experiment to measure the improvement.
 
-> **Project status:** This repository is at the documentation and architecture-definition stage. The application implementation has not been published yet. The features and commands described here represent the agreed v0.1 direction, not a claim that they are already available.
+> **Project status:** ORBIT is in early implementation. Reusable Docker and
+> Toxiproxy fault-control services are present, but the experiment runner, UI,
+> and end-to-end Docker validation are not yet available. Other features and
+> commands described here represent the agreed v0.1 direction.
 
 ## Why ORBIT?
 
@@ -103,7 +106,9 @@ ORBIT is designed to make experiments reversible and bounded:
 - Only one fault runs at a time in the MVP.
 - ORBIT restores state during normal completion, errors, shutdown, and reset.
 - ORBIT-managed resources are labelled for recovery and cleanup.
-- The control server binds to `127.0.0.1` and refuses remote Docker hosts.
+- Docker control is restricted to an explicit target allowlist and refuses
+  remote Docker hosts; Toxiproxy management must also use a local endpoint and
+  explicit proxy allowlist.
 - Dry-run mode reports planned actions without applying them.
 - Users are warned before stopping a database and should use development/test data only.
 
@@ -115,11 +120,15 @@ Read the [Safety model](docs/architecture/safety-model.md) before working on fau
 - [Experiment lifecycle](docs/architecture/experiment-lifecycle.md)
 - [Safety model](docs/architecture/safety-model.md)
 - [Interface contracts](docs/architecture/interface-contracts.md)
+- [Fault-control services](docs/architecture/fault-control.md)
 - [MVP boundaries](docs/architecture/mvp-scope.md)
 
 ## Development status
 
-The repository is currently at the documentation and architecture-definition stage. Implementation work should follow the agreed contracts and safety requirements. The architecture deliberately leaves decisions open where the specification does not make a final selection (for example, Typer vs Click for the CLI).
+The repository includes early core logic and reusable, allowlist-bound Docker
+and Toxiproxy fault-control services. The experiment runner, durable snapshot
+recovery, API, and UI are not yet integrated; follow the documented contracts
+and safety requirements when implementing them.
 
 ## Out of scope for v0.1
 

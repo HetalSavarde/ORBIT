@@ -18,16 +18,23 @@ original CPU and runtime state.
 
 | Test | Expected result | Actual result | Status |
 |---|---|---|---|
-| Pause container | Container becomes paused | Not yet tested | NOT TESTED |
-| Unpause container | Container returns to running | Not yet tested | NOT TESTED |
-| Apply CPU limit | Temporary limit is applied | Not yet tested | NOT TESTED |
-| Read CPU stats | CPU information is readable | Not yet tested | NOT TESTED |
-| Restore CPU config | Original settings are restored exactly | Not yet tested | NOT TESTED |
-| Recovery verification | Target remains running and healthy | Not yet tested | NOT TESTED |
+| Pause container | Container becomes paused | Not run; local Docker daemon unavailable | NOT TESTED |
+| Unpause container | Container returns to running | Not run; local Docker daemon unavailable | NOT TESTED |
+| Apply CPU limit | Temporary limit is applied | Not run; local Docker daemon unavailable | NOT TESTED |
+| Read CPU stats | CPU information is readable | Not run; local Docker daemon unavailable | NOT TESTED |
+| Restore CPU config | Original settings are restored exactly | Not run; local Docker daemon unavailable | NOT TESTED |
+| Recovery verification | Target remains running and healthy | Not run; local Docker daemon unavailable | NOT TESTED |
 
 ## Observations
 
-No Docker integration execution has been performed.
+The reusable service implementation is in `src/orbit/docker_control.py`; its
+allowlisting, local-host refusal, pause/unpause and snapshot restoration are
+covered by mocked unit tests. No disposable-container integration execution
+has been performed.
+
+- `pytest -q tests\test_docker_control.py tests\test_fault_control.py`: 24 passed (mock clients)
+- `docker version --format '{{.Server.Version}}'`: failed because the Docker Desktop
+  Linux-engine named pipe `npipe:////./pipe/dockerDesktopLinuxEngine` was unavailable
 
 ## Limitations
 
@@ -47,4 +54,5 @@ No Docker integration execution has been performed.
 
 ## Conclusion
 
-NOT TESTED. Acceptance is pending an explicitly designated disposable container.
+NOT TESTED. Acceptance is pending a local Docker daemon and an explicitly
+designated disposable container.
