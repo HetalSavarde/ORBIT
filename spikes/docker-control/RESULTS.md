@@ -8,11 +8,11 @@ original CPU and runtime state.
 
 ## Environment
 
-- Operating system: Windows (current workspace)
-- Docker version: Not available; the Docker Desktop Linux-engine named pipe was unavailable
-- Python version: Not recorded
-- Docker SDK version: Not recorded
-- Relevant configuration: No disposable container was available
+- Operating system: Not yet tested
+- Docker version: Not yet tested
+- Python version: Not yet tested
+- Docker SDK version: Not yet tested
+- Relevant configuration: No container was designated
 
 ## Test Cases
 
