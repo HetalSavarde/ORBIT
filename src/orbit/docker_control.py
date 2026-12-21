@@ -12,6 +12,8 @@ from typing import Any
 import docker
 
 MAX_NANO_CPUS = 1_000_000_000_000
+CPU_PERIOD_US = 100_000
+MIN_QUOTA_US = 1_000  # Docker's minimum CFS quota
 
 
 class SafetyError(RuntimeError):
@@ -48,14 +50,29 @@ class CpuSnapshot:
     def _optional_int(value: Any) -> int | None:
         return None if value is None else int(value)
 
+    @property
+    def unlimited(self) -> bool:
+        """Docker reports "no CPU limit" as a quota of 0 (or -1)."""
+        return not self.cpu_quota or self.cpu_quota < 0
+
     def update_kwargs(self) -> dict[str, int]:
-        values = {
-            "nano_cpus": self.nano_cpus,
-            "cpu_period": self.cpu_period,
-            "cpu_quota": self.cpu_quota,
-            "cpu_shares": self.cpu_shares,
-        }
-        return {key: value for key, value in values.items() if value is not None}
+        """Arguments for container.update() that put this CPU limit back.
+
+        docker-py's update() has no nano_cpus argument. In update(), a quota of 0
+        means "leave unchanged", so "unlimited" must be sent as -1.
+        """
+        if self.unlimited:
+            return {"cpu_quota": -1}
+        values = {"cpu_quota": int(self.cpu_quota or 0), "cpu_period": self.cpu_period}
+        return {key: value for key, value in values.items() if value}
+
+    def same_limit_as(self, other: CpuSnapshot) -> bool:
+        """Compare the effective CPU limit; the period is irrelevant when unlimited."""
+        if self.unlimited or other.unlimited:
+            return self.unlimited == other.unlimited
+        return self.cpu_quota == other.cpu_quota and (self.cpu_period or CPU_PERIOD_US) == (
+            other.cpu_period or CPU_PERIOD_US
+        )
 
     @classmethod
     def from_dict(cls, values: Mapping[str, Any]) -> CpuSnapshot:
@@ -298,12 +315,20 @@ class DockerControlService:
             raise SafetyError(
                 f"Cannot change CPU limits while {service!r} is {status or 'unknown'}."
             )
-        container.update(nano_cpus=nano_cpus)
-        restored = CpuSnapshot.from_container(container)
-        if restored.nano_cpus != nano_cpus:
+        original = CpuSnapshot.from_container(container)
+        if original.nano_cpus:
+            # Containers created with --cpus use NanoCpus, which docker-py cannot
+            # update or restore, so refuse rather than risk leaving a limit behind.
+            raise SafetyError(
+                f"{service!r} was created with --cpus (NanoCpus); ORBIT cannot restore that."
+            )
+        quota = max(MIN_QUOTA_US, nano_cpus * CPU_PERIOD_US // 1_000_000_000)
+        container.update(cpu_period=CPU_PERIOD_US, cpu_quota=quota)
+        applied = CpuSnapshot.from_container(container)
+        if applied.cpu_quota != quota:
             raise RuntimeError(
-                f"CPU limit verification failed for {service!r}: expected {nano_cpus}, "
-                f"got {restored.nano_cpus}."
+                f"CPU limit verification failed for {service!r}: expected quota {quota}, "
+                f"got {applied.cpu_quota}."
             )
 
     def cpu_stats(self, service: str) -> dict[str, float | int | None]:
@@ -359,7 +384,7 @@ class DockerControlService:
             if update_kwargs:
                 container.update(**update_kwargs)
             restored_cpu = CpuSnapshot.from_container(container)
-            if restored_cpu != snapshot.cpu:
+            if not restored_cpu.same_limit_as(snapshot.cpu):
                 errors.append(
                     "CPU configuration did not match snapshot after restoration "
                     f"(expected={snapshot.cpu}, restored={restored_cpu})"

@@ -36,13 +36,16 @@ class MockContainer:
         return None
 
     def update(self, **kwargs):
-        self.updates.append(kwargs)
+        # Mirror docker-py 7.x: container.update() has no nano_cpus argument.
         keys = {
-            "nano_cpus": "NanoCpus",
             "cpu_period": "CpuPeriod",
             "cpu_quota": "CpuQuota",
             "cpu_shares": "CpuShares",
         }
+        for key in kwargs:
+            if key not in keys:
+                raise TypeError(f"update() got an unexpected keyword argument {key!r}")
+        self.updates.append(kwargs)
         for key, value in kwargs.items():
             self.attrs["HostConfig"][keys[key]] = value
 
@@ -224,7 +227,7 @@ def test_docker_fault_adapters_restore_state_after_lease_close():
     assert control.snapshot("api") == original
 
     cpu_lease = controller.apply(DockerCpuLimitFault(control, "api", 100_000_000), 1)
-    assert control.snapshot("api").cpu.nano_cpus == 100_000_000
+    assert control.snapshot("api").cpu.cpu_quota == 10_000
     cpu_lease.close()
     assert control.snapshot("api") == original
 

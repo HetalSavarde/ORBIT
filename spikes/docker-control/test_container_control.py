@@ -1,7 +1,10 @@
-"""Small, bounded host-side Docker control validation for ORBIT.
+"""Small, bounded host-side Docker control validation for ORBIT (Spike C).
 
 This script deliberately requires an explicit container name or ID and refuses
 remote Docker endpoints. It is a validation prototype, not a fault runner.
+
+CPU limits are applied with cpu_period/cpu_quota because docker-py's
+container.update() has no nano_cpus argument.
 """
 
 from __future__ import annotations
@@ -17,6 +20,9 @@ import docker
 import httpx
 
 MAX_EXPERIMENT_SECONDS = 300
+CPU_PERIOD_US = 100_000
+MIN_QUOTA_US = 1_000  # Docker's minimum CFS quota
+MIN_CPU_LIMIT_NANOS = MIN_QUOTA_US * 1_000_000_000 // CPU_PERIOD_US  # 10_000_000 = 1% of a CPU
 
 
 class SafetyError(RuntimeError):
@@ -27,7 +33,7 @@ class SafetyError(RuntimeError):
 class CpuSnapshot:
     nano_cpus: int | None = 0
     cpu_period: int | None = 0
-    cpu_quota: int | None = -1
+    cpu_quota: int | None = 0
     cpu_shares: int | None = 0
 
     @classmethod
@@ -47,14 +53,30 @@ class CpuSnapshot:
             return None
         return int(value)
 
+    @property
+    def unlimited(self) -> bool:
+        """Docker reports "no CPU limit" as quota 0 (or -1)."""
+        return not self.cpu_quota or self.cpu_quota < 0
+
     def update_kwargs(self) -> dict[str, int]:
-        result = {
-            "nano_cpus": self.nano_cpus,
-            "cpu_period": self.cpu_period,
-            "cpu_quota": self.cpu_quota,
-            "cpu_shares": self.cpu_shares,
-        }
-        return {key: value for key, value in result.items() if value is not None}
+        """Arguments for container.update() that put this CPU limit back.
+
+        In update(), a quota of 0 means "leave unchanged", so unlimited must be -1.
+        """
+        if self.unlimited:
+            return {"cpu_quota": -1}
+        result = {"cpu_quota": int(self.cpu_quota or 0)}
+        if self.cpu_period:
+            result["cpu_period"] = self.cpu_period
+        return result
+
+    def same_limit_as(self, other: CpuSnapshot) -> bool:
+        """Compare the effective CPU limit (period is irrelevant when unlimited)."""
+        if self.unlimited or other.unlimited:
+            return self.unlimited == other.unlimited
+        return self.cpu_quota == other.cpu_quota and (self.cpu_period or CPU_PERIOD_US) == (
+            other.cpu_period or CPU_PERIOD_US
+        )
 
 
 @dataclass(frozen=True)
@@ -211,9 +233,8 @@ def restore_container(
     if cpu_snapshot is not None:
         try:
             container.update(**cpu_snapshot.update_kwargs())
-            container.reload()
             restored = CpuSnapshot.from_container(container)
-            if restored != cpu_snapshot:
+            if not restored.same_limit_as(cpu_snapshot):
                 errors.append(
                     "CPU configuration did not match snapshot after restoration "
                     f"(expected={cpu_snapshot}, restored={restored})"
@@ -243,7 +264,14 @@ def run_experiment(args: argparse.Namespace) -> int:
     container, identity = get_explicit_container(client, args.container)
 
     cpu_snapshot = CpuSnapshot.from_container(container)
+    if cpu_snapshot.nano_cpus:
+        # Containers created with --cpus use NanoCpus, which docker-py cannot update
+        # or restore. Refuse rather than risk leaving a changed limit behind.
+        raise SafetyError(
+            "Container was created with --cpus (NanoCpus); ORBIT cannot restore that safely."
+        )
     pause_applied = False
+    cpu_change_started = False
     cleanup_errors: list[str] = []
     result = 0
 
@@ -269,15 +297,16 @@ def run_experiment(args: argparse.Namespace) -> int:
             print("Unpause: container is running and healthy")
 
         if args.cpu_limit_nanos is not None:
-            container.update(nano_cpus=args.cpu_limit_nanos)
-            container.reload()
+            quota = args.cpu_limit_nanos * CPU_PERIOD_US // 1_000_000_000
+            cpu_change_started = True
+            container.update(cpu_period=CPU_PERIOD_US, cpu_quota=quota)
             updated = CpuSnapshot.from_container(container)
-            if updated.nano_cpus != args.cpu_limit_nanos:
+            if updated.cpu_quota != quota:
                 raise RuntimeError(
-                    f"CPU limit verification failed: expected {args.cpu_limit_nanos}, "
-                    f"got {updated.nano_cpus}"
+                    f"CPU limit verification failed: expected quota {quota}, "
+                    f"got {updated.cpu_quota}"
                 )
-            print(f"CPU limit applied and verified: {args.cpu_limit_nanos} NanoCPUs")
+            print(f"CPU limit applied and verified: quota {quota}/{CPU_PERIOD_US} us")
 
             stats = container.stats(stream=False)
             print_stats(stats)
@@ -290,7 +319,11 @@ def run_experiment(args: argparse.Namespace) -> int:
         print(f"Unexpected experiment failure: {exc}", file=sys.stderr)
         result = 1
     finally:
-        cleanup_errors = restore_container(container, cpu_snapshot, pause_applied or args.pause)
+        cleanup_errors = restore_container(
+            container,
+            cpu_snapshot if cpu_change_started else None,
+            pause_applied or args.pause,
+        )
 
         container.reload()
         state = container.attrs.get("State") or {}
@@ -315,6 +348,7 @@ def run_experiment(args: argparse.Namespace) -> int:
 
         client.close()
 
+    print("SPIKE C RESULT:", "PASS" if result == 0 else "FAIL")
     return result
 
 
@@ -331,7 +365,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--cpu-limit-nanos",
         type=int,
         default=100_000_000,
-        help="Temporary NanoCPUs limit (100000000 = 10%% CPU)",
+        help=(
+            "Temporary CPU limit in NanoCPUs, applied as period/quota "
+            f"(100000000 = 10%% CPU, minimum {MIN_CPU_LIMIT_NANOS})"
+        ),
     )
     parser.add_argument(
         "--duration",
@@ -351,8 +388,8 @@ def main() -> int:
         parser.error(f"--duration must be between 0 and {MAX_EXPERIMENT_SECONDS}")
     if args.timeout <= 0:
         parser.error("--timeout must be greater than zero")
-    if args.cpu_limit_nanos is not None and args.cpu_limit_nanos < 0:
-        parser.error("--cpu-limit-nanos must be zero or positive")
+    if args.cpu_limit_nanos is not None and args.cpu_limit_nanos < MIN_CPU_LIMIT_NANOS:
+        parser.error(f"--cpu-limit-nanos must be at least {MIN_CPU_LIMIT_NANOS}")
     return run_experiment(args)
 
 

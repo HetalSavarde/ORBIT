@@ -1,4 +1,7 @@
 #!/bin/bash
+# NOT USED by spikes/netem-sidecar/run_spike.py (it calls `tc` directly).
+# The checks below measure over loopback (127.0.0.1), which netem on eth0 does not
+# affect, so the latency numbers here do NOT prove the delay worked. Use run_spike.py.
 set -Eeuo pipefail
 
 LATENCY_MS="${LATENCY_MS:-100}"
@@ -72,4 +75,4 @@ if tc qdisc show dev "${INTERFACE_USED}" | grep -q " qdisc netem "; then
 fi
 
 measure_latency "After removal"
-echo "PASS: target remained reachable and netem impairment was explicitly removed"
+echo "Reachability and cleanup check only (loopback; does NOT prove latency rose). Run run_spike.py for the real test."

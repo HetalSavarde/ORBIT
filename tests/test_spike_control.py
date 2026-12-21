@@ -38,11 +38,16 @@ class MockContainer:
         return None
 
     def update(self, **kwargs):
+        # Mirror docker-py 7.x: container.update() has no nano_cpus argument.
+        allowed = {"cpu_period", "cpu_quota", "cpu_shares"}
+        for key in kwargs:
+            if key not in allowed:
+                raise TypeError(f"update() got an unexpected keyword argument {key!r}")
         self.updated.append(kwargs)
         host = self.attrs.setdefault("HostConfig", {})
         host.update(
             {
-                "NanoCpus": kwargs.get("nano_cpus", host.get("NanoCpus", 0)),
+                "NanoCpus": host.get("NanoCpus", 0),
                 "CpuPeriod": kwargs.get("cpu_period", host.get("CpuPeriod", 0)),
                 "CpuQuota": kwargs.get("cpu_quota", host.get("CpuQuota", -1)),
                 "CpuShares": kwargs.get("cpu_shares", host.get("CpuShares", 0)),
@@ -89,13 +94,13 @@ def test_original_cpu_snapshot_and_missing_values():
 def test_cpu_restoration_uses_original_snapshot():
     container = MockContainer()
     snapshot = spike.CpuSnapshot.from_container(container)
-    container.update(nano_cpus=100_000_000)
+    container.update(cpu_period=100_000, cpu_quota=10_000)
 
     errors = spike.restore_container(container, snapshot, False)
 
     assert errors == []
     assert container.updated[-1] == snapshot.update_kwargs()
-    assert spike.CpuSnapshot.from_container(container) == snapshot
+    assert spike.CpuSnapshot.from_container(container).same_limit_as(snapshot)
 
 
 def test_repeated_cleanup_is_idempotent():
